@@ -1,0 +1,89 @@
+{
+  "root": true,
+  "extends": [
+    "@babbel/eslint-config/jest",
+    "@babbel/eslint-config/typescript",
+    "prettier",
+    // Should always be last in the "extends" array.
+    "@babbel/eslint-config/node",
+  ],
+  "settings": {
+    "import/resolver": {
+      "typescript": {
+        "alwaysTryTypes": true,
+      },
+      "node": true,
+    },
+  },
+  "rules": {
+    /* ESLINT */
+    "no-multi-spaces": [
+      "error",
+      {
+        "ignoreEOLComments": true,
+      },
+    ],
+    "indent": ["error", 2, { "SwitchCase": 1 }],
+    "semi": ["error", "always"],
+    "eol-last": ["error", "always"],
+    "no-trailing-spaces": ["error"],
+    "no-multiple-empty-lines": ["error", { "max": 2, "maxEOF": 1 }],
+    "object-curly-spacing": ["error", "always"],
+    // Snake case is preferred for business logic
+    "camelcase": "off",
+    // Investigate if there is a reason to mark various methods as async / if they can be converted to synch
+    "require-await": "off",
+    "import/exports-last": "off",
+    "consistent-return": "off",
+    "import/extensions": "off",
+    "import/group-exports": "off",
+    "import/no-cycle": "off",
+
+    /* PERFECTIONIST */
+    "perfectionist/sort-imports": [
+      "error",
+      { "environment": "node", "newlinesBetween": 1, "groups": ["builtin", "external", "internal"] },
+    ],
+    "perfectionist/sort-named-imports": "off",
+    "perfectionist/sort-union-types": "off",
+    "perfectionist/sort-objects": "off",
+    "perfectionist/sort-object-types": "off",
+    "perfectionist/sort-named-exports": "off",
+
+    /* TYPESCRIPT */
+    "@typescript-eslint/no-namespace": ["error", { "allowDeclarations": true }],
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+      },
+    ],
+    // Could potentially break types that are composed into other types if you convert them to interfaces
+    "@typescript-eslint/consistent-type-definitions": "off",
+    // Investigate if there is a reason to mark various methods as async / if they can be converted to synch
+    "@typescript-eslint/require-await": "off",
+    // Possibly intended to use null type assertions
+    "@typescript-eslint/non-nullable-type-assertion-style": "off",
+    // Snake case is preferred for business logic
+    "@typescript-eslint/naming-convention": "off",
+
+    /* JEST */
+    "jest/consistent-test-it": "off",
+
+    /* UNICORN */
+    "unicorn/prevent-abbreviations": "off",
+    "unicorn/prefer-node-protocol": "off",
+    "unicorn/text-encoding-identifier-case": "off",
+    "unicorn/catch-error-name": "off",
+  },
+  "overrides": [
+    {
+      "files": ["test/**/*.test.ts"],
+      "rules": {
+        "unicorn/consistent-function-scoping": ["error", { "checkArrowFunctions": false }],
+      },
+    },
+  ],
+}
